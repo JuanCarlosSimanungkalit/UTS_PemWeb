@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa - Portal Pembelajaran Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --text: #333;
+            --text-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #9d4edd;
+            --secondary: #4cc9f0;
+            --accent: #ff9e6b;
+            --light: #121212;
+            --dark: #f8f9fa;
+            --text: #f8f9fa;
+            --text-light: #f8f9fa;
+            --card-bg: #1e1e1e;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+            position: relative;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--accent), #ff8e53);
+            color: var(--text-light);
+            text-align: center;
+            padding: 50px 20px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .current-time {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+        }
+        
+        nav {
+            position: relative;
+            z-index: 10;
+            margin-top: 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-links li {
+            margin: 0 5px;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .profile-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-img img {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: 8px solid var(--card-bg);
+            transform: rotate(-3deg);
+            transition: var(--transition);
+        }
+        
+        .profile-img img:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+        
+        .profile-info {
+            flex: 2;
+            min-width: 300px;
+            background: linear-gradient(135deg, var(--light) 0%, #f0f4ff 100%);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #e3f2fd;
+        }
+        
+        .profile-info::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 0 0 0 100px;
+            z-index: 0;
+        }
+        
+        .profile-info h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px dashed var(--primary);
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .info-item {
+            margin-bottom: 18px;
+            display: flex;
+            position: relative;
+            z-index: 1;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.1);
+        }
+        
+        .info-label {
+            font-weight: bold;
+            min-width: 180px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .info-label i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: var(--accent);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .info-item span:last-child {
+            color: var(--text);
+            font-weight: 500;
+        }
+        
+        /* Schedule Section */
+        .schedule-section {
+            margin-bottom: 50px;
+        }
+        
+        .schedule-section h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0 20px;
+        }
+        
+        .schedule-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .schedule-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .day-card {
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px var(--shadow);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 0;
+        }
+        
+        .day-card.senin {
+            background: linear-gradient(135deg, #36d1dc, #5b86e5);
+        }
+        
+        .day-card.selasa {
+            background: linear-gradient(135deg, #f5af19, #f12711);
+        }
+        
+        .day-card.rabu {
+            background: linear-gradient(135deg, #834d9b, #d04ed6);
+        }
+        
+        .day-card.jumat {
+            background: linear-gradient(135deg, #1d976c, #93f9b9);
+        }
+        
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .day-header i {
+            font-size: 2rem;
+            margin-right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .day-header h3 {
+            font-size: 1.8rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .course-list {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .course-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s ease;
+        }
+        
+        .course-item:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .course-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .course-name i {
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+        
+        .course-time {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Learning Section */
+        .learning-section {
+            margin-bottom: 50px;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--light) 0%, #f0f4ff 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow);
+            border: 2px solid #e3f2fd;
+        }
+        
+        .learning-section h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .learning-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .learning-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .learning-tab {
+            padding: 12px 25px;
+            background: var(--card-bg);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px var(--shadow);
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+        
+        .learning-tab.active {
+            background: var(--primary);
+            color: var(--text-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+        }
+        
+        .learning-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            min-height: 300px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .tech-card {
+            background: linear-gradient(135deg, var(--light) 0%, #f0f4ff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid #e3f2fd;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--shadow);
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .tech-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .tech-detail {
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .tech-detail h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 5px;
+        }
+        
+        .tech-detail ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .tech-detail li {
+            margin-bottom: 8px;
+        }
+        
+        .steps-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .steps-list li {
+            margin-bottom: 25px;
+            padding-left: 60px;
+            position: relative;
+        }
+        
+        .steps-list li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .testimonial {
+            background: linear-gradient(135deg, var(--light) 0%, #f0f4ff 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .testimonial:last-child {
+            margin-bottom: 0;
+        }
+        
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+            text-align: right;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text);
+            font-size: 1rem;
+            background: #f0f4ff;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 5%;
+            width: 90%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+            }
+            
+            .info-item {
+                flex-direction: column;
+            }
+            
+            .info-label {
+                margin-bottom: 8px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .schedule-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 10px;
+            }
+            
+            .nav-links a {
+                justify-content: center;
+            }
+        }
+        
+        .photo-credit {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #777;
+            font-style: italic;
+        }
+        
+        .pulse {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+            }
+            
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(255, 107, 107, 0);
+            }
+            
+            100% {
+                transform: scale(0.9);
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+            }
+        }
+        
+        /* CSS Tambahan */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #ff5252;
+            transform: translateY(-5px);
+        }
+        
+        .highlight {
+            background-color: rgba(255, 255, 0, 0.3);
+            padding: 2px 5px;
+            border-radius: 3px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .day-card.active {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Particle Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000%) translateX(1000%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <div class="container">
+        <header>
+            <h1>PROFIL MAHASISWA</h1>
+            <p class="subtitle">Portal Pembelajaran Web Development</p>
+            <p class="current-time" id="currentTime"></p>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#profile" class="active"><i class="fas fa-user"></i> Profil</a></li>
+                    <li><a href="#schedule"><i class="fas fa-calendar-alt"></i> Jadwal</a></li>
+                    <li><a href="#learning"><i class="fas fa-laptop-code"></i> Belajar Web</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <div class="content">
+            <section class="profile-section" id="profile">
+                <div class="profile-img">
+                    <img src="gambar.jpg" 
+                         alt="Foto Profil Mahasiswa" 
+                         id="profileImage">
+                    <p class="photo-credit">Mahasiswa Ilmu Komputer</p>
+                </div>
+                
+                <div class="profile-info">
+                    <h2>Data Diri</h2>
+                    
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-user"></i>Nama Lengkap:</span>
+                        <span id="name">Juan Carlos Simanungkalit</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-id-card"></i>NIM:</span>
+                        <span id="nim">241401117</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-users"></i>KOM:</span>
+                        <span id="kom">C</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-graduation-cap"></i>Program Studi:</span>
+                        <span id="prodi">Ilmu Komputer</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-heart"></i>Hobi:</span>
+                        <span id="hobby">Traveling dan Bermain Game</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-quote-left"></i>Motto Hidup:</span>
+                        <span id="motto">Hidup adalah guru terbaik, dan setiap pengalaman adalah pelajaran berharga</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label"><i class="fas fa-star"></i>Tentang Saya:</span>
+                        <span id="about">Saya adalah mahasiswa Ilmu Komputer yang antusias dan bersemangat dalam mempelajari teknologi terkini. Saya memiliki ketertarikan khusus dalam pengembangan web dan ilmu data. Saya percaya bahwa dengan teknologi kita dapat menciptakan solusi untuk berbagai permasalahan di masyarakat.</span>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="schedule-section" id="schedule">
+                <h2><span class="pulse"></span>Jadwal Kuliah</h2>
+                
+                <div class="schedule-cards" id="scheduleCards">
+                    <!-- Senin -->
+                    <div class="day-card senin">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <h3>Senin</h3>
+                        </div>
+                        <ul class="course-list">
+                            <li class="course-item">
+                                <div class="course-name">
+                                    <i class="fas fa-chart-line"></i>KOMPUTERISASI EKONOMI DAN BISNIS
+                                </div>
+                                <span class="course-time">13:00 - 14:40</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Selasa -->
+                    <div class="day-card selasa">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <h3>Selasa</h3>
+                        </div>
+                        <ul class="course-list">
+                            <li class="course-item">
+                                <div class="course-name">
+                                    <i class="fas fa-language"></i>IELTS Preparation
+                                </div>
+                                <span class="course-time">10:30 - 12:10</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Rabu -->
+                    <div class="day-card rabu">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <h3>Rabu</h3>
+                        </div>
+                        <ul class="course-list">
+                            <li class="course-item">
+                                <div class="course-name">
+                                    <i class="fas fa-diagram-project"></i>Struktur Data
+                                </div>
+                                <span class="course-time">08:00 - 10:30</span>
+                            </li>
+                            <li class="course-item">
+                                <div class="course-name">
+                                    <i class="fas fa-microchip"></i>Organisasi Arsitektur Komputer
+                                </div>
+                                <span class="course-time">10:30 - 13:00</span>
+                            </li>
+                            <li class="course-item">
+                                <div class="course-name">
+                                    <i class="fas fa-code"></i>Pemrograman Web
+                                </div>
+                                <span class="course-time">14:40 - 17:10</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Jumat -->
+                    <div class="day-card jumat">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <h3>Jumat</h3>
+                        </div>
+                        <ul class="course-list">
+                            <li class="course-item">
+                                <div class="course-name">
+                                    <i class="fas fa-database"></i>Basis Data
+                                </div>
+                                <span class="course-time">08:00 - 10:30</span>
+                            </li>
+                            <li class="course-item">
+                                <div class="course-name">
+                                    <i class="fas fa-lightbulb"></i>Wirausaha Digital
+                                </div>
+                                <span class="course-time">10:30 - 12:10</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="learning-section" id="learning">
+                <h2>Portal Pembelajaran Web Development</h2>
+                
+                <div class="learning-tabs">
+                    <div class="learning-tab active" data-tab="tech">Teknologi Web</div>
+                    <div class="learning-tab" data-tab="steps">Membuat Website</div>
+                    <div class="learning-tab" data-tab="testimonials">Kesan & Pesan</div>
+                </div>
+                
+                <div class="learning-content">
+                    <div class="tab-content active" id="tech-content">
+                        <h3>Mengenal HTML, CSS, JavaScript dan Tailwind</h3>
+                        <p>Berikut adalah teknologi utama yang digunakan dalam pengembangan web:</p>
+                        
+                        <div class="tech-grid">
+                            <div class="tech-card">
+                                <div class="tech-icon">
+                                    <i class="fab fa-html5"></i>
+                                </div>
+                                <h3>HTML</h3>
+                                <p>HyperText Markup Language adalah bahasa markup standar untuk membuat halaman web. HTML menyediakan struktur dasar dari halaman web.</p>
+                                
+                                <div class="tech-detail">
+                                    <h4>Fitur Utama HTML:</h4>
+                                    <ul>
+                                        <li>Mendefinisikan struktur konten dengan elemen seperti heading, paragraf, list</li>
+                                        <li>Menyematkan gambar, video, dan media lainnya</li>
+                                        <li>Membuat formulir untuk input pengguna</li>
+                                        <li>Menyediakan semantik untuk aksesibilitas dan SEO</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <div class="tech-icon">
+                                    <i class="fab fa-css3-alt"></i>
+                                </div>
+                                <h3>CSS</h3>
+                                <p>Cascading Style Sheets digunakan untuk mengatur tampilan dan format dari dokumen HTML. CSS mengontrol layout, warna, font, dan animasi.</p>
+                                
+                                <div class="tech-detail">
+                                    <h4>Fitur Utama CSS:</h4>
+                                    <ul>
+                                        <li>Mengatur tata letak dengan Flexbox dan Grid</li>
+                                        <li>Menerapkan warna, font, dan efek visual</li>
+                                        <li>Membuat desain responsif untuk berbagai perangkat</li>
+                                        <li>Membuat animasi dan transisi yang halus</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <div class="tech-icon">
+                                    <i class="fab fa-js-square"></i>
+                                </div>
+                                <h3>JavaScript</h3>
+                                <p>JavaScript adalah bahasa pemrograman yang digunakan untuk membuat halaman web interaktif. JS menangani logika dan interaksi pengguna.</p>
+                                
+                                <div class="tech-detail">
+                                    <h4>Fitur Utama JavaScript:</h4>
+                                    <ul>
+                                        <li>Manipulasi DOM untuk mengubah konten halaman</li>
+                                        <li>Menangani event seperti klik, input, dan scroll</li>
+                                        <li>Melakukan request HTTP (AJAX) ke server</li>
+                                        <li>Menyimpan data di browser dengan localStorage</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="tech-card">
+                                <div class="tech-icon">
+                                    <i class="fas fa-wind"></i>
+                                </div>
+                                <h3>Tailwind CSS</h3>
+                                <p>Tailwind CSS adalah framework CSS utility-first yang memungkinkan pengembang untuk membangun desain kustom dengan cepat.</p>
+                                
+                                <div class="tech-detail">
+                                    <h4>Fitur Utama Tailwind:</h4>
+                                    <ul>
+                                        <li>Pendekatan utility-first untuk styling</li>
+                                        <li>Kelas yang dapat dikomposisi untuk desain yang konsisten</li>
+                                        <li>Konfigurasi yang dapat disesuaikan</li>
+                                        <li>Ukuran file yang kecil dengan PurgeCSS</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="steps-content">
+                        <h3>Tata Cara Membuat Website Sederhana</h3>
+                        <p>Berikut adalah langkah-langkah dasar untuk membuat website sederhana:</p>
+                        
+                        <ol class="steps-list">
+                            <li>
+                                <h4>Rencanakan Struktur Website</h4>
+                                <p>Tentukan tujuan website, konten yang akan ditampilkan, dan struktur navigasi. Buat sketsa wireframe untuk memvisualisasikan tata letak.</p>
+                            </li>
+                            <li>
+                                <h4>Buat File HTML</h4>
+                                <p>Buat file index.html dan tulis struktur dasar HTML. Gunakan elemen semantik seperti header, nav, main, section, dan footer.</p>
+                            </li>
+                            <li>
+                                <h4>Style dengan CSS</h4>
+                                <p>Buat file style.css dan terapkan gaya pada elemen HTML. Gunakan CSS untuk mengatur layout, warna, tipografi, dan responsivitas.</p>
+                            </li>
+                            <li>
+                                <h4>Tambahkan Interaktivitas dengan JavaScript</h4>
+                                <p>Buat file script.js dan tambahkan fungsi untuk menangani interaksi pengguna, validasi form, atau efek dinamis lainnya.</p>
+                            </li>
+                            <li>
+                                <h4>Testing dan Debugging</h4>
+                                <p>Uji website di berbagai browser dan perangkat. Perbaiki bug yang ditemukan dan optimalkan performa.</p>
+                            </li>
+                            <li>
+                                <h4>Deploy ke Hosting</h4>
+                                <p>Pilih layanan hosting dan unggah file website Anda. Pastikan domain terhubung dengan benar.</p>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="tab-content" id="testimonials-content">
+                        <h3>Kesan dan Pesan Belajar Pemrograman Web</h3>
+                        <p>Sebagai mahasiswa Ilmu Komputer, berikut adalah kesan dan pesan saya selama mempelajari pemrograman web:</p>
+                        
+                        <div class="testimonial">
+                            <h4>Kesan Pembelajaran</h4>
+                            <p>"Belajar pemrograman web di jurusan Ilmu Komputer telah membuka mata saya tentang kompleksitas dan keindahan dunia digital. Awalnya, saya merasa overwhelmed dengan banyaknya teknologi yang harus dipelajari, tetapi seiring waktu saya menyadari bahwa semuanya saling terhubung dan membentuk ekosistem yang luar biasa. Yang paling berkesan bagi saya adalah ketika kode yang saya tulis akhirnya berjalan dengan baik dan menghasilkan tampilan website yang menarik. Proses debugging yang awalnya membuat frustrasi, justru menjadi momen pembelajaran paling berharga. Setiap error yang berhasil diatasi memberikan rasa pencapaian yang luar biasa."</p>
+                            <div class="testimonial-author">- Juan Carlos</div>
+                        </div>
+                        
+                        <div class="testimonial">
+                            <h4>Pesan</h4>
+                            <p>"Pesan saya untuk teman-teman mahasiswa lainnya: jangan pernah menyerah ketika menghadapi kesulitan dalam pemrograman. Teknologi web berkembang sangat cepat, jadi yang penting adalah memahami konsep dasarnya. Dengan fondasi yang kuat, kita bisa belajar framework atau library baru dengan lebih mudah. Teruslah berlatih dan eksperimen dengan proyek-proyek kecil untuk mengasah kemampuan. Ingatlah bahwa setiap programmer hebat pernah menjadi pemula, dan kesalahan adalah bagian dari proses belajar. Jangan takut untuk bertanya dan berkolaborasi dengan teman-teman, karena komunitas adalah sumber daya yang sangat berharga dalam perjalanan belajar pemrograman web."</p>
+                            <div class="testimonial-author">- Juan Carlos</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>© 2025 - Profil Mahasiswa Ilmu Komputer. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript untuk fitur tambahan
+
+        // Fungsi untuk toggle tema gelap/terang
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Cek preferensi tema dari localStorage
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Mengubah ikon tombol tema
+            const icon = themeToggle.querySelector('i');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Fungsi untuk tombol kembali ke atas
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Fungsi untuk menampilkan waktu saat ini
+        function updateCurrentTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            const currentTimeElement = document.getElementById('currentTime');
+            currentTimeElement.textContent = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Update waktu setiap detik
+        setInterval(updateCurrentTime, 1000);
+        updateCurrentTime(); // Panggil sekali saat halaman dimuat
+
+        // Fungsi untuk menyorot hari ini di jadwal
+        function highlightToday() {
+            const days = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'];
+            const today = new Date().getDay();
+            const todayName = days[today];
+            
+            const dayCards = document.querySelectorAll('.day-card');
+            dayCards.forEach(card => {
+                if (card.classList.contains(todayName)) {
+                    card.classList.add('active');
+                    
+                    // Tambahkan indikator hari ini
+                    const dayHeader = card.querySelector('.day-header h3');
+                    dayHeader.innerHTML = `${dayHeader.textContent} <span class="highlight">(Hari Ini)</span>`;
+                }
+            });
+        }
+
+        highlightToday();
+
+        // Fungsi untuk navigasi smooth scroll
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hapus kelas active dari semua link
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                // Tambahkan kelas active ke link yang diklik
+                this.classList.add('active');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fungsi untuk tabs pembelajaran
+        const learningTabs = document.querySelectorAll('.learning-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        learningTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Hapus kelas active dari semua tab dan konten
+                learningTabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Tambahkan kelas active ke tab yang diklik
+                tab.classList.add('active');
+                
+                // Tampilkan konten yang sesuai
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+
+        // Fungsi untuk animasi loading saat gambar dimuat
+        const profileImage = document.getElementById('profileImage');
+
+        profileImage.addEventListener('load', function() {
+            console.log('Gambar profil berhasil dimuat');
+        });
+
+        profileImage.addEventListener('error', function() {
+            console.log('Gagal memuat gambar profil');
+        });
+
+        // Fungsi untuk efek ketik pada judul
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Terapkan efek ketik pada judul setelah halaman dimuat
+        window.addEventListener('load', function() {
+            const title = document.querySelector('h1');
+            const originalText = title.textContent;
+            typeWriter(title, originalText, 150);
+        });
+
+        // Fungsi untuk menambahkan efek hover pada info-item
+        const infoItems = document.querySelectorAll('.info-item');
+
+        infoItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Fungsi untuk menampilkan notifikasi saat halaman dimuat
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                console.log('Selamat datang di profil Juan Carlos Simanungkalit!');
+            }, 1000);
+        });
+
+        // Update active nav link berdasarkan scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fungsi untuk membuat partikel latar belakang
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Ukuran acak
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posisi acak
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Animasi dengan delay acak
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Panggil fungsi partikel saat halaman dimuat
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
